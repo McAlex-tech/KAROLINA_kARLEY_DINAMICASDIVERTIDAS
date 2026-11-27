@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karolina Karley — Dinámicas y Moradito VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #120624;
+      --bg-card: #1e0b3b;
+      --purple-main: #7c3aed;
+      --purple-bright: #a855f7;
+      --pink-neon: #ec4899;
+      --gold: #fbbf24;
+      --text-light: #f8fafc;
+      --text-muted: #c4b5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #2e1065 0%, var(--bg-dark) 55%, #090214 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .display-title {
+      font-family: 'Syne', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Intro Overlay */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1b0638 0%, #3b0764 55%, #120624 100%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-percent {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 25px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-skip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-skip:hover {
+      background: var(--purple-bright);
+      transform: translateY(-2px);
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(18, 6, 36, 0.78);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 16px 48px;
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.28), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(196, 181, 253, 0.25);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3.8rem);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--pink-neon), var(--purple-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--purple-bright), var(--pink-neon));
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Section Headings */
+    .section-box {
+      margin-top: 56px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Prizes Grid */
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .prize-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      border-radius: 22px;
+      padding: 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .prize-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .prize-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .prize-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .prize-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Payment & Phone Simulator */
+    .yape-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(12, 4, 26, 0.75);
+      border: 1px dashed var(--gold);
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin: 16px 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .step-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .step-tab {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .step-tab.active {
+      background: var(--purple-bright);
+      border-color: var(--gold);
+    }
+
+    .phone-mockup {
+      background: linear-gradient(160deg, #4c1d95, #2e1065);
+      border: 3px solid #a855f7;
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .phone-screen {
+      background: #14052b;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .example-tag {
+      margin-top: 12px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Search & Ranking */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: #120624;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .result-box {
+      background: rgba(12, 4, 26, 0.7);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      color: var(--text-muted);
+    }
+
+    .rank-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rank-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(12, 4, 26, 0.75);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .rank-amount {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(168, 85, 247, 0.2);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="intro-screen">
+    <div class="brand-font" style="font-size: 1.2rem; color: var(--text-muted);">KAROLINA KARLEY · DINÁMICA VIP</div>
+    <div class="intro-percent" id="intro-count">00%</div>
+    <button class="btn-skip" onclick="closeIntro()">Saltar intro →</button>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo">Karolina <span>Karley</span></a>
+      <nav class="nav-links">
+        <a href="#premios">Premios</a>
+        <a href="#yape">Enviar Moradito</a>
+        <a href="#buscador">Buscador</a>
+        <a href="#ranking">Ranking</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">✨ DINÁMICA ACTIVA · EDICIÓN ESPECIAL</span>
+      <h1 class="display-title">Tu suerte está aquí con <span>Karolina Karley</span></h1>
+      <p>Participa de forma rápida y sencilla siguiendo los pasos de tu moradito, revisa los premios disponibles y consulta tu registro en el buscador.</p>
+      <div class="cta-row">
+        <a href="#yape" class="btn-primary">Participar ahora</a>
+        <a href="#premios" class="btn-secondary">Ver premios</a>
+      </div>
+    </section>
+
+    <section id="premios" class="section-box">
+      <h2 class="section-title">Premios de la dinámica</h2>
+      <p class="section-sub">Edita estos premios en cualquier momento desde tu archivo index.html en GitHub.</p>
+      <div class="prizes-grid">
+        <article class="prize-card">
+          <span class="prize-num">PREMIO 01</span>
+          <h3>Vehículo 0 km</h3>
+          <p>Modelo de temporada · Documentación al día.</p>
+        </article>
+        <article class="prize-card">
+          <span class="prize-num">PREMIO 02</span>
+          <h3>Efectivo directo</h3>
+          <p>Premios en efectivo entregados en transmisión en vivo.</p>
+        </article>
+        <article class="prize-card">
+          <span class="prize-num">PREMIO 03</span>
+          <h3>Consola + Juego</h3>
+          <p>Edición especial para gamers y entretenimiento en casa.</p>
+        </article>
+        <article class="prize-card">
+          <span class="prize-num">PREMIO 04</span>
+          <h3>Canastas especiales</h3>
+          <p>Sorpresas y paquetes completos para compartir.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="yape" class="section-box">
+      <h2 class="section-title">Envía tu moradito paso a paso</h2>
+      <p class="section-sub">Haz clic en cada paso para ver qué debe ir en tu envío.</p>
+
+      <div class="yape-layout">
+        <div class="panel">
+          <h3>Datos de participación</h3>
+          <p style="color: var(--text-muted); margin-top: 6px;">Valor por ticket: <strong style="color: var(--gold);">S/ 2.00</strong></p>
+
+          <div class="copy-box">
+            <span id="yape-number">913 296 033</span>
+            <button class="btn-skip" onclick="copyNumber()">Copiar</button>
+          </div>
+          <p id="copy-feedback" style="color: #4ade80; font-size: 0.85rem; min-height: 20px;"></p>
+
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 8px;">
+            Titular: <strong>Karolina Karley S.A.C.</strong><br />
+            En la descripción coloca: <strong>Nombres y Apellidos / Celular</strong>.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="step-tabs">
+            <button class="step-tab active" onclick="setStep(1, this)">Paso 1</button>
+            <button class="step-tab" onclick="setStep(2, this)">Paso 2</button>
+            <button class="step-tab" onclick="setStep(3, this)">Paso 3</button>
+          </div>
+
+          <div class="phone-mockup">
+            <div class="phone-screen">
+              <div style="font-size: 0.78rem; color: var(--gold); font-weight: 800; margin-bottom: 6px;" id="step-badge">PASO 1 DE 3</div>
+              <h3 id="step-title" style="margin-bottom: 6px;">Ingresa el número</h3>
+              <p id="step-desc" style="color: var(--text-muted); font-size: 0.92rem;">Abre tu moradito e ingresa el número oficial indicado en la dinámica.</p>
+              <div class="example-tag" id="step-example">Ejemplo: 913 296 033</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="buscador" class="section-box">
+      <h2 class="section-title">¿Ya estás participando?</h2>
+      <p class="section-sub">Escribe un nombre o apellido para probar el buscador (ejemplo: Carlos, María, Luis).</p>
+      <div class="panel">
+        <div class="search-row">
+          <input type="text" id="search-input" placeholder="Escribe tu nombre o apellido..." />
+          <button class="btn-primary" onclick="searchParticipant()">Buscar</button>
+        </div>
+        <div class="result-box" id="search-result">Ingresa al menos 3 letras para consultar registros de ejemplo.</div>
+      </div>
+    </section>
+
+    <section id="ranking" class="section-box">
+      <h2 class="section-title">Héroes del Morado (Ejemplo)</h2>
+      <p class="section-sub">Actualiza los nombres y montos cuando quieras desde tu código.</p>
+      <div class="panel">
+        <ul class="rank-list">
+          <li class="rank-item"><span><strong>#1</strong> Michel</span><span class="rank-amount">S/ 3,014</span></li>
+          <li class="rank-item"><span><strong>#2</strong> Jose</span><span class="rank-amount">S/ 1,572</span></li>
+          <li class="rank-item"><span><strong>#3</strong> Maria</span><span class="rank-amount">S/ 1,486</span></li>
+          <li class="rank-item"><span><strong>#4</strong> Luis</span><span class="rank-amount">S/ 1,136</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Karolina Karley · Sitio web informativo de dinámicas y sorteos.
+  </footer>
+
+  <script>
+    let pct = 0;
+    const countEl = document.getElementById('intro-count');
+    const introEl = document.getElementById('intro-screen');
+
+    const timer = setInterval(() => {
+      pct += 4;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(timer);
+        setTimeout(() => closeIntro(), 300);
+      }
+      countEl.textContent = String(pct).padStart(2, '0') + '%';
+    }, 35);
+
+    function closeIntro() {
+      clearInterval(timer);
+      introEl.classList.add('hidden');
+    }
+
+    function copyNumber() {
+      const num = document.getElementById('yape-number').textContent.trim();
+      navigator.clipboard?.writeText(num);
+      document.getElementById('copy-feedback').textContent = 'Número copiado: ' + num;
+    }
+
+    const stepsData = {
+      1: {
+        badge: 'PASO 1 DE 3',
+        title: 'Ingresa el número',
+        desc: 'Abre tu moradito e ingresa el número oficial indicado en la dinámica.',
+        example: 'Ejemplo: 913 296 033'
+      },
+      2: {
+        badge: 'PASO 2 DE 3',
+        title: 'Escribe tus datos en la descripción',
+        desc: 'Coloca tus nombres y apellidos completos junto con tu número de celular.',
+        example: 'Ejemplo: Pepito González / 999999999'
+      },
+      3: {
+        badge: 'PASO 3 DE 3',
+        title: 'Verifica el destinatario y envía',
+        desc: 'Confirma que el nombre del titular coincida antes de presionar enviar.',
+        example: 'Titular: Karolina Karley S.A.C.'
+      }
+    };
+
+    function setStep(num, btn) {
+      document.querySelectorAll('.step-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = stepsData[num];
+      document.getElementById('step-badge').textContent = data.badge;
+      document.getElementById('step-title').textContent = data.title;
+      document.getElementById('step-desc').textContent = data.desc;
+      document.getElementById('step-example').textContent = data.example;
+    }
+
+    const sampleParticipants = [
+      { name: 'Carlos Mendoza', count: 3, dates: '12/11, 15/11, 20/11' },
+      { name: 'María Quispe', count: 2, dates: '14/11, 19/11' },
+      { name: 'Luis Mamani', count: 4, dates: '12/11, 16/11, 18/11, 22/11' },
+      { name: 'Lucía Flores', count: 1, dates: '21/11' }
+    ];
+
+    function searchParticipant() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const box = document.getElementById('search-result');
+      if (q.length < 3) {
+        box.textContent = 'Escribe al menos 3 letras para buscar.';
+        return;
+      }
+      const matches = sampleParticipants.filter(p => p.name.toLowerCase().includes(q));
+      if (!matches.length) {
+        box.textContent = 'No se encontraron coincidencias en la lista de ejemplo para "' + q + '".';
+        return;
+      }
+      box.innerHTML = matches.map(m =>
+        `<div><strong>${m.name}</strong> — ${m.count} registro(s) · Fechas: ${m.dates}</div>`
+      ).join('');
+    }
+  </script>
+</body>
+</html>
